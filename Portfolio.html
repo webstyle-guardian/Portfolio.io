@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hope Assemien — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Fraunces:ital,wght@0,300;0,400;1,300;1,400;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #F7F5F2;
+  --bg2:       #EDEAE5;
+  --bg3:       #E3DFD9;
+  --ink:       #1A1612;
+  --ink2:      #3D3630;
+  --ink3:      #7A7068;
+  --plum:      #3D2C5E;
+  --plum2:     #5B4280;
+  --plum-soft: #EDE8F5;
+  --plum-mid:  #C5B8E0;
+  --rose:      #D4607A;
+  --rose-soft: #FAE8EC;
+  --teal:      #2A7C6F;
+  --teal-soft: #E0F0EE;
+  --amber:     #C47C2B;
+  --amber-soft:#FAF0E0;
+  --white:     #FDFCFB;
+  --shadow:    0 2px 20px rgba(26,22,18,0.08);
+  --shadow-lg: 0 8px 48px rgba(26,22,18,0.12);
+  --r:         16px;
+  --r-sm:      10px;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-disp: 'Fraunces', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--plum-mid); border-radius: 4px; }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px;
+  height: 64px;
+  background: rgba(247,245,242,0.88);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(61,44,94,0.08);
+  transition: box-shadow .3s;
+}
+nav.scrolled { box-shadow: 0 4px 32px rgba(26,22,18,0.08); }
+
+.nav-logo {
+  font-family: var(--font-disp);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--plum);
+  letter-spacing: -0.3px;
+  font-style: italic;
+}
+
+.nav-links {
+  display: flex; gap: 8px; list-style: none;
+}
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--ink3);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 100px;
+  transition: all .2s;
+}
+.nav-links a:hover {
+  background: var(--plum-soft);
+  color: var(--plum);
+}
+
+.nav-cta {
+  background: var(--plum);
+  color: #fff !important;
+  padding: 8px 20px !important;
+  border-radius: 100px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+  text-decoration: none;
+  transition: all .2s;
+}
+.nav-cta:hover {
+  background: var(--plum2) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(61,44,94,0.3) !important;
+}
+
+/* ─── HERO ─── */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 80px 48px 60px;
+  gap: 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative blobs */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  z-index: 0;
+}
+.blob-1 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(61,44,94,0.09), transparent 70%);
+  top: -100px; right: -100px;
+}
+.blob-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(212,96,122,0.07), transparent 70%);
+  bottom: 0; left: 20%;
+}
+
+.hero-left { position: relative; z-index: 1; }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--plum-soft);
+  color: var(--plum);
+  font-size: 12px; font-weight: 600;
+  padding: 6px 16px; border-radius: 100px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(61,44,94,0.15);
+  animation: slideUp .6s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero-title {
+  font-family: var(--font-disp);
+  font-size: clamp(3rem, 5.5vw, 5.2rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  color: var(--ink);
+  margin-bottom: 8px;
+  animation: slideUp .6s .1s ease both; opacity: 0;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--plum);
+}
+.hero-title .line-name {
+  display: block;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-sub {
+  font-size: 1.05rem;
+  color: var(--ink3);
+  line-height: 1.75;
+  max-width: 440px;
+  margin-bottom: 36px;
+  margin-top: 16px;
+  font-weight: 400;
+  animation: slideUp .6s .2s ease both; opacity: 0;
+}
+
+.hero-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 40px;
+  animation: slideUp .6s .3s ease both; opacity: 0;
+}
+.chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--white);
+  border: 1px solid var(--bg3);
+  color: var(--ink2);
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px; border-radius: 100px;
+  transition: all .2s;
+}
+.chip:hover { border-color: var(--plum-mid); color: var(--plum); }
+.chip-icon { font-size: 13px; }
+
+.hero-btns {
+  display: flex; gap: 12px; flex-wrap: wrap;
+  animation: slideUp .6s .4s ease both; opacity: 0;
+}
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 100px;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: all .25s;
+}
+.btn-dark {
+  background: var(--ink);
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(26,22,18,0.2);
+}
+.btn-dark:hover { background: var(--plum); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(61,44,94,0.3); }
+.btn-outline {
+  background: transparent;
+  color: var(--ink2);
+  border: 1.5px solid var(--bg3);
+}
+.btn-outline:hover { border-color: var(--plum-mid); color: var(--plum); background: var(--plum-soft); }
+
+/* Hero right — floating card stack */
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; justify-content: center; align-items: center;
+  animation: slideUp .6s .2s ease both; opacity: 0;
+}
+
+.card-stack {
+  position: relative;
+  width: 340px; height: 400px;
+}
+
+.stack-card {
+  position: absolute;
+  left: 0; right: 0;
+  background: var(--white);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  border: 1px solid rgba(26,22,18,0.06);
+}
+.stack-card.c1 {
+  bottom: 0; left: 0; right: 0;
+  height: 360px;
+  transform: rotate(-4deg) translateX(-12px);
+  background: var(--plum-soft);
+  z-index: 1;
+}
+.stack-card.c2 {
+  bottom: 0; left: 0; right: 0;
+  height: 360px;
+  transform: rotate(2deg) translateX(10px);
+  background: var(--rose-soft);
+  z-index: 2;
+}
+.stack-card.c3 {
+  bottom: 0; left: 0; right: 0;
+  height: 380px;
+  z-index: 3;
+  display: flex; flex-direction: column;
+}
+
+.card3-header {
+  background: var(--plum);
+  padding: 20px 24px 16px;
+  color: white;
+}
+.card3-profile {
+  width: 100px; height: 100px;
+  
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  margin-bottom: 15px;
+  border: 2px solid rgba(255,255,255,0.3);
+}
+.card3-profile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.card3-name {
+  font-family: var(--font-disp);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+.card3-role {
+  font-size: 11px;
+  opacity: 0.7;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+.card3-body { padding: 18px 24px; flex: 1; }
+.card3-stat {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--bg2);
+  font-size: 13px;
+}
+.card3-stat:last-child { border-bottom: none; }
+.stat-icon { font-size: 16px; }
+.stat-label { color: var(--ink3); font-size: 12px; }
+.stat-val { margin-left: auto; font-weight: 600; color: var(--plum); font-size: 12px; }
+
+/* floating badges */
+.hero-float {
+  position: absolute;
+  background: var(--white);
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(26,22,18,0.07);
+  z-index: 10;
+  display: flex; align-items: center; gap: 8px;
+  animation: float 4s ease-in-out infinite;
+  white-space: nowrap;
+}
+.float-1 { top: 10px; right: -20px; animation-delay: 0s; }
+.float-2 { bottom: 40px; left: -30px; animation-delay: 1.5s; }
+.float-icon { font-size: 18px; }
+.float-text { font-size: 12px; font-weight: 600; color: var(--ink2); }
+.float-sub { font-size: 10px; color: var(--ink3); }
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Stats row */
+.hero-stats {
+  display: flex; gap: 0;
+  margin-top: 48px;
+  border-top: 1px solid var(--bg3);
+  padding-top: 32px;
+  animation: slideUp .6s .5s ease both; opacity: 0;
+}
+.stat-item {
+  flex: 1;
+  padding-right: 24px;
+  border-right: 1px solid var(--bg3);
+  margin-right: 24px;
+}
+.stat-item:last-child { border-right: none; margin-right: 0; }
+.stat-number {
+  font-family: var(--font-disp);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--plum);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-desc { font-size: 12px; color: var(--ink3); font-weight: 500; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── SECTION SHARED ─── */
+.section {
+  padding: 96px 48px;
+  position: relative;
+}
+.section-alt { background: var(--bg2); }
+.section-dark { background: var(--ink); }
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--plum);
+  margin-bottom: 12px;
+}
+.section-eyebrow::before {
+  content: '';
+  width: 20px; height: 1.5px;
+  background: var(--plum);
+  display: block;
+}
+
+.section-heading {
+  font-family: var(--font-disp);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 300;
+  letter-spacing: -1px;
+  color: var(--ink);
+  line-height: 1.15;
+  margin-bottom: 48px;
+}
+.section-heading em { font-style: italic; color: var(--plum); }
+.section-heading.light { color: #fff; }
+.section-heading.light em { color: var(--plum-mid); }
+
+.container { max-width: 1100px; margin: 0 auto; }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ─── ABOUT ─── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 1rem;
+  color: var(--ink2);
+  line-height: 1.85;
+  margin-bottom: 18px;
+  font-weight: 400;
+}
+.about-text p strong { color: var(--plum); font-weight: 700; }
+
+.about-cards {
+  display: flex; flex-direction: column; gap: 16px;
+}
+
+.about-card {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 22px 24px;
+  border: 1px solid rgba(26,22,18,0.07);
+  box-shadow: var(--shadow);
+  transition: transform .25s, box-shadow .25s;
+}
+.about-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+.about-card-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--plum); margin-bottom: 12px;
+}
+.about-card-tags {
+  display: flex; flex-wrap: wrap; gap: 7px;
+}
+.tag {
+  font-size: 12px; font-weight: 500;
+  padding: 4px 12px; border-radius: 100px;
+  background: var(--bg2);
+  color: var(--ink2);
+  border: 1px solid var(--bg3);
+  transition: all .2s;
+}
+.tag:hover { background: var(--plum-soft); color: var(--plum); border-color: var(--plum-mid); }
+
+.tag-teal { background: var(--teal-soft); color: var(--teal); border-color: rgba(42,124,111,0.2); }
+.tag-rose { background: var(--rose-soft); color: var(--rose); border-color: rgba(212,96,122,0.2); }
+.tag-amber { background: var(--amber-soft); color: var(--amber); border-color: rgba(196,124,43,0.2); }
+
+/* ─── SKILLS ─── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-card {
+  background: var(--white);
+  border-radius: var(--r);
+  padding: 28px 24px;
+  border: 1px solid rgba(26,22,18,0.07);
+  box-shadow: var(--shadow);
+  transition: all .3s;
+  position: relative;
+  overflow: hidden;
+}
+.skill-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 0 0 var(--r) var(--r);
+  transition: opacity .3s;
+  opacity: 0;
+}
+.skill-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+.skill-card:hover::after { opacity: 1; }
+
+.sk-purple::after { background: linear-gradient(90deg, var(--plum), var(--plum2)); }
+.sk-teal::after { background: linear-gradient(90deg, var(--teal), #3AAFA9); }
+.sk-rose::after { background: linear-gradient(90deg, var(--rose), #E8829A); }
+
+.skill-icon {
+  width: 48px; height: 48px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem; margin-bottom: 16px;
+}
+.si-purple { background: var(--plum-soft); }
+.si-teal { background: var(--teal-soft); }
+.si-rose { background: var(--rose-soft); }
+
+.skill-name {
+  font-size: 14px; font-weight: 700;
+  color: var(--ink); margin-bottom: 16px;
+}
+
+.skill-bar-item { margin-bottom: 10px; }
+.skill-bar-top {
+  display: flex; justify-content: space-between;
+  font-size: 11px; font-weight: 500;
+  color: var(--ink3); margin-bottom: 5px;
+}
+.skill-bar-track {
+  height: 5px;
+  background: var(--bg2);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.skill-bar-fill {
+  height: 100%; width: 0; border-radius: 100px;
+  transition: width 1.3s cubic-bezier(.4,0,.2,1);
+}
+.fill-purple { background: linear-gradient(90deg, var(--plum), var(--plum2)); }
+.fill-teal { background: linear-gradient(90deg, var(--teal), #3AAFA9); }
+.fill-rose { background: linear-gradient(90deg, var(--rose), #E8829A); }
+
+/* ─── PROJECTS ─── */
+.projects-header {
+  display: flex; align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  flex-wrap: wrap; gap: 20px;
+}
+
+.project-filters {
+  display: flex; gap: 8px; flex-wrap: wrap;
+}
+.filter-btn {
+  font-family: var(--font-body);
+  font-size: 12px; font-weight: 600;
+  padding: 7px 16px; border-radius: 100px;
+  border: 1.5px solid var(--bg3);
+  background: transparent; color: var(--ink3);
+  cursor: pointer; transition: all .2s;
+}
+.filter-btn.active, .filter-btn:hover {
+  background: var(--plum); color: #fff; border-color: var(--plum);
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.project-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid rgba(26,22,18,0.07);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all .3s;
+  cursor: pointer;
+  display: flex; flex-direction: column;
+}
+.project-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.project-card.hidden { display: none; }
+
+.project-thumb {
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.project-thumb .thumb-label {
+  position: absolute; bottom: 10px; left: 12px;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  background: rgba(255,255,255,0.9);
+  padding: 3px 10px; border-radius: 100px;
+  color: var(--ink2);
+}
+.thumb-purple { background: linear-gradient(135deg, var(--plum-soft), #D8CEED); }
+.thumb-teal { background: linear-gradient(135deg, var(--teal-soft), #C5E8E4); }
+.thumb-rose { background: linear-gradient(135deg, var(--rose-soft), #F5D0D9); }
+.thumb-amber { background: linear-gradient(135deg, var(--amber-soft), #F5E2C0); }
+.thumb-dark { background: linear-gradient(135deg, #E8E4F0, var(--plum-soft)); }
+
+.project-body { padding: 22px 20px; flex: 1; display: flex; flex-direction: column; }
+.project-cat {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.cat-cyber { color: var(--plum); }
+.cat-web { color: var(--teal); }
+.cat-network { color: var(--rose); }
+
+.project-name {
+  font-family: var(--font-disp);
+  font-size: 1.15rem;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--ink);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.project-desc {
+  font-size: 13px;
+  color: var(--ink3);
+  line-height: 1.65;
+  flex: 1;
+  margin-bottom: 16px;
+}
+.project-footer {
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid var(--bg2);
+}
+.project-tags-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.ptag {
+  font-size: 10px; font-weight: 600;
+  padding: 3px 9px; border-radius: 100px;
+  background: var(--bg2); color: var(--ink3);
+}
+.project-btn {
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  transition: all .2s;
+  flex-shrink: 0;
+  border: none; cursor: pointer;
+}
+.project-btn:hover { background: var(--plum); transform: scale(1.1); }
+
+/* ─── MODAL ─── */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 500;
+  background: rgba(26,22,18,0.6);
+  backdrop-filter: blur(8px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+  opacity: 0; transition: opacity .3s;
+}
+.modal-overlay.open { display: flex; }
+.modal-overlay.visible { opacity: 1; }
+
+.modal {
+  background: var(--white);
+  border-radius: 24px;
+  width: 100%; max-width: 860px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 80px rgba(26,22,18,0.25);
+  transform: scale(0.95) translateY(20px);
+  transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+}
+.modal-overlay.visible .modal { transform: scale(1) translateY(0); }
+
+.modal-header {
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid var(--bg2);
+  display: flex; align-items: flex-start;
+  justify-content: space-between; gap: 16px;
+  flex-shrink: 0;
+}
+.modal-header-left {}
+.modal-eyebrow {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--plum); margin-bottom: 6px;
+}
+.modal-title {
+  font-family: var(--font-disp);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+.modal-close {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bg3);
+  background: transparent;
+  font-size: 16px; color: var(--ink3);
+  cursor: pointer; display: flex;
+  align-items: center; justify-content: center;
+  transition: all .2s; flex-shrink: 0;
+}
+.modal-close:hover { background: var(--bg2); color: var(--ink); }
+
+.modal-tabs {
+  display: flex; gap: 0;
+  border-bottom: 1px solid var(--bg2);
+  padding: 0 28px;
+  flex-shrink: 0;
+}
+.modal-tab {
+  font-size: 13px; font-weight: 600;
+  color: var(--ink3);
+  padding: 12px 16px;
+  border-bottom: 2px solid transparent;
+  cursor: pointer; transition: all .2s;
+  background: none; border-top: none; border-left: none; border-right: none;
+  font-family: var(--font-body);
+}
+.modal-tab.active { color: var(--plum); border-bottom-color: var(--plum); }
+.modal-tab:hover { color: var(--plum); }
+
+.modal-body { flex: 1; overflow-y: auto; }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* Info panel */
+.modal-info { padding: 28px; }
+.info-section { margin-bottom: 28px; }
+.info-label {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink3); margin-bottom: 10px;
+}
+.info-text {
+  font-size: 14px; color: var(--ink2);
+  line-height: 1.75;
+}
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.info-box {
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  padding: 14px 16px;
+  border: 1px solid var(--bg3);
+}
+.info-box-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--plum); margin-bottom: 4px; }
+.info-box-val { font-size: 13px; color: var(--ink2); font-weight: 500; }
+
+.deliverable-list { display: flex; flex-direction: column; gap: 8px; }
+.deliverable {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--bg);
+  border-radius: var(--r-sm);
+  padding: 12px 14px;
+  border: 1px solid var(--bg3);
+}
+.del-icon { font-size: 16px; flex-shrink: 0; }
+.del-text { font-size: 13px; color: var(--ink2); line-height: 1.5; }
+
+/* Demo panel */
+.demo-wrap {
+  position: relative;
+  background: var(--bg2);
+}
+.demo-bar {
+  background: var(--bg3);
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(26,22,18,0.08);
+}
+.demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+.dd-r { background: #FF5F57; }
+.dd-y { background: #FFBD2E; }
+.dd-g { background: #28C840; }
+.demo-url {
+  flex: 1; text-align: center;
+  font-size: 12px; color: var(--ink3);
+  background: rgba(26,22,18,0.05);
+  border-radius: 6px; padding: 4px 12px;
+}
+.demo-frame {
+  width: 100%; height: 500px;
+  border: none; display: block;
+}
+
+/* No demo placeholder */
+.demo-placeholder {
+  height: 400px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 12px; color: var(--ink3);
+  background: var(--bg2);
+}
+.demo-placeholder-icon { font-size: 3rem; }
+.demo-placeholder-text { font-size: 14px; }
+
+/* ─── EXPERIENCE ─── */
+.exp-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.exp-col-title {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--ink3);
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--bg3);
+  margin-bottom: 8px;
+}
+.exp-col-title.light { color: rgba(255,255,255,0.4); border-bottom-color: rgba(255,255,255,0.1); }
+
+.exp-item {
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  position: relative; padding-left: 18px;
+}
+.exp-item.light { border-bottom-color: rgba(255,255,255,0.08); }
+.exp-item::before {
+  content: '';
+  position: absolute; left: 0; top: 27px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--plum-mid);
+}
+.exp-item.light::before { background: var(--plum-mid); }
+
+.exp-period {
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--plum);
+  margin-bottom: 4px;
+}
+.exp-period.light { color: var(--plum-mid); }
+
+.exp-role {
+  font-size: 15px; font-weight: 700;
+  color: var(--ink); margin-bottom: 2px;
+}
+.exp-role.light { color: #fff; }
+
+.exp-org {
+  font-size: 13px;
+  font-family: var(--font-disp);
+  font-style: italic;
+  color: var(--ink3); margin-bottom: 8px;
+}
+.exp-org.light { color: rgba(255,255,255,0.5); }
+
+.exp-desc {
+  font-size: 13px; color: var(--ink3);
+  line-height: 1.65;
+}
+.exp-desc.light { color: rgba(255,255,255,0.45); }
+
+/* CERTS */
+.cert-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.cert-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: var(--r-sm);
+  padding: 16px;
+  transition: all .2s;
+}
+.cert-card:hover { background: rgba(255,255,255,0.1); border-color: var(--plum-mid); }
+.cert-card-icon { font-size: 1.2rem; margin-bottom: 8px; }
+.cert-card-name { font-size: 13px; font-weight: 600; color: #fff; margin-bottom: 4px; line-height: 1.4; }
+.cert-card-org { font-size: 11px; color: rgba(255,255,255,0.4); }
+
+/* ─── CONTACT ─── */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.contact-title {
+  font-family: var(--font-disp);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: -1.5px;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 24px;
+}
+.contact-title em { font-style: italic; color: var(--plum); }
+
+.contact-text {
+  font-size: 15px; color: var(--ink3);
+  line-height: 1.75; margin-bottom: 36px;
+}
+
+.contact-links { display: flex; flex-direction: column; gap: 12px; }
+.contact-link {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--white);
+  border: 1px solid rgba(26,22,18,0.08);
+  border-radius: var(--r);
+  padding: 16px 20px;
+  text-decoration: none;
+  color: var(--ink2);
+  transition: all .25s;
+  box-shadow: var(--shadow);
+}
+.contact-link:hover {
+  border-color: var(--plum-mid);
+  transform: translateX(4px);
+  box-shadow: var(--shadow-lg);
+}
+.cl-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.cl-label { font-size: 11px; color: var(--ink3); font-weight: 500; margin-bottom: 2px; }
+.cl-val { font-size: 14px; font-weight: 600; color: var(--ink); }
+
+.contact-card {
+  background: var(--plum);
+  border-radius: 24px;
+  padding: 40px 32px;
+  color: white;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,0.1), transparent 60%);
+}
+.contact-card * { position: relative; z-index: 1; }
+.contact-card-emoji { font-size: 3.5rem; margin-bottom: 20px; display: block; }
+.contact-card-title {
+  font-family: var(--font-disp);
+  font-size: 1.4rem;
+  font-style: italic;
+  font-weight: 300;
+  margin-bottom: 10px;
+}
+.contact-card-text {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.7; margin-bottom: 28px;
+}
+.contact-card-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: white; color: var(--plum);
+  font-family: var(--font-body);
+  font-size: 14px; font-weight: 700;
+  padding: 13px 28px; border-radius: 100px;
+  text-decoration: none;
+  transition: all .2s;
+}
+.contact-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 32px 48px;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; gap: 12px;
+}
+.footer-logo {
+  font-family: var(--font-disp);
+  font-size: 1.1rem; font-style: italic;
+  color: rgba(255,255,255,0.4);
+}
+.footer-copy { font-size: 12px; color: rgba(255,255,255,0.25); }
+.footer-flag { font-size: 13px; color: rgba(255,255,255,0.3); }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 960px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  #hero, .section { padding-left: 24px; padding-right: 24px; }
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .about-grid, .exp-layout, .contact-layout { grid-template-columns: 1fr; }
+  .skills-grid { grid-template-columns: 1fr 1fr; }
+  .projects-grid { grid-template-columns: 1fr 1fr; }
+  footer { padding: 24px; }
+}
+@media (max-width: 600px) {
+  .skills-grid, .projects-grid, .cert-grid { grid-template-columns: 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Hope.</div>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#skills">Compétences</a></li>
+    <li><a href="#projects">Projets</a></li>
+    <li><a href="#experience">Parcours</a></li>
+    <li><a href="#contact" class="nav-cta">Me contacter</a></li>
+  </ul>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="hero-left">
+    <div class="hero-badge">
+      <div class="badge-dot"></div>
+      Disponible · Abidjan, Côte d'Ivoire
+    </div>
+    <h1 class="hero-title">
+      <em>Développeuse</em> web<br>
+      <span class="line-name">& future analyste<br>SOC.</span>
+    </h1>
+    <p class="hero-sub">
+      Je m'appelle <strong style="color:var(--plum)">Hope Assemien</strong> — je construis des expériences web et j'apprends à les sécuriser. Passionnée par la cybersécurité, les réseaux, et le dessin.
+    </p>
+    <div class="hero-chips">
+      <span class="chip"><span class="chip-icon">🛡️</span> Cybersécurité</span>
+      <span class="chip"><span class="chip-icon">💻</span> Développement web</span>
+      <span class="chip"><span class="chip-icon">🖧</span> Réseaux</span>
+      <span class="chip"><span class="chip-icon">🎨</span> Dessin</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#projects" class="btn btn-dark">Voir mes projets →</a>
+      <a href="#contact" class="btn btn-outline">Me contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number">5+</div>
+        <div class="stat-desc">Projets réalisés</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">4</div>
+        <div class="stat-desc">Certifications Google</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">2</div>
+        <div class="stat-desc">Domaines d'expertise</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="card-stack">
+      <div class="stack-card c1"></div>
+      <div class="stack-card c2"></div>
+      <div class="stack-card c3">
+        <div class="card3-header">
+          <div class="card3-profile"><img src="../img/port.png" alt="Hope Assemien"></div>
+          <div class="card3-name">Hope Assemien</div>
+          <div class="card3-role">Analyste SOC Junior · We.code</div>
+        </div>
+        <div class="card3-body">
+          <div class="card3-stat">
+            <span class="stat-icon">🎓</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">BTS Informatique</div>
+              <div class="stat-label">Université Int. Privée d'Abidjan</div>
+            </div>
+          </div>
+          <div class="card3-stat">
+            <span class="stat-icon">🔒</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">Sécurité Numérique</div>
+              <div class="stat-label">Formation We.code · en cours</div>
+            </div>
+          </div>
+          <div class="card3-stat">
+            <span class="stat-icon">📜</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">4× Google Cybersecurity</div>
+              <div class="stat-label">Coursera Certifié</div>
+            </div>
+          </div>
+          <div class="card3-stat">
+            <span class="stat-icon">🌍</span>
+            <div>
+              <div style="font-size:12px;font-weight:600;color:var(--ink)">Français / Anglais B1</div>
+              <div class="stat-label">Langues maîtrisées</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-float float-1">
+        <span class="float-icon">🏆</span>
+        <div>
+          <div class="float-text">Audit SOC</div>
+          <div class="float-sub">Botium Toys · Score 8/10</div>
+        </div>
+      </div>
+      <div class="hero-float float-2">
+        <span class="float-icon">🖧</span>
+        <div>
+          <div class="float-text">Cisco Packet Tracer</div>
+          <div class="float-sub">3 sites · OSPF · VLANs</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT ═══ -->
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="section-eyebrow">À propos</div>
+    <h2 class="section-heading">Une technicienne <em>curieuse</em><br>et créative</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>Diplômée d'un <strong>BTS en Informatique et Développement d'Applications</strong>, je suis actuellement en formation en Sécurité Numérique chez <strong>We.code</strong>. Mon parcours m'a amenée à maîtriser le développement web tout en développant une vraie passion pour la cybersécurité.</p>
+        <p>Ce qui m'anime ? Comprendre comment les systèmes fonctionnent — pour les <strong>construire mieux</strong> et <strong>les protéger efficacement</strong>. J'ai réalisé des audits de sécurité, configuré des infrastructures réseau complexes et analysé du trafic malveillant avec Wireshark.</p>
+        <p>En dehors de l'écran, je dessine. Cette double sensibilité — <strong>rigueur technique et créativité</strong> — est ce qui me rend différente.</p>
+      </div>
+      <div class="about-cards reveal">
+        <div class="about-card">
+          <div class="about-card-label">💻 Stack technique</div>
+          <div class="about-card-tags">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">PHP</span><span class="tag">SQL</span><span class="tag">GitHub</span><span class="tag">VS Code</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">🛡️ Cybersécurité & réseaux</div>
+          <div class="about-card-tags">
+            <span class="tag tag-teal">Wireshark</span><span class="tag tag-teal">Linux · Bash</span><span class="tag tag-teal">Cisco Packet Tracer</span><span class="tag tag-teal">OpenVPN · PKI</span><span class="tag tag-teal">RGPD · PCI DSS</span><span class="tag tag-teal">Audit SOC</span>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-label">🌍 Langues & soft skills</div>
+          <div class="about-card-tags">
+            <span class="tag tag-rose">Français natif</span><span class="tag tag-rose">Anglais B1</span><span class="tag tag-amber">Travail en équipe</span><span class="tag tag-amber">Rédaction de rapports</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SKILLS ═══ -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-eyebrow">Compétences</div>
+    <h2 class="section-heading">Ce que je sais <em>faire</em></h2>
+    <div class="skills-grid">
+      <div class="skill-card sk-purple reveal">
+        <div class="skill-icon si-purple">🌐</div>
+        <div class="skill-name">Développement web</div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>HTML5 / CSS3</span><span>90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-w="90"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>JavaScript</span><span>72%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-w="72"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>PHP</span><span>65%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-w="65"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>SQL</span><span>70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-purple" data-w="70"></div></div></div>
+      </div>
+      <div class="skill-card sk-teal reveal">
+        <div class="skill-icon si-teal">🔒</div>
+        <div class="skill-name">Cybersécurité & SOC</div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>Audit de sécurité</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-teal" data-w="80"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>Wireshark</span><span>75%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-teal" data-w="75"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>OpenVPN / PKI</span><span>68%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-teal" data-w="68"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>RGPD / PCI DSS</span><span>72%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-teal" data-w="72"></div></div></div>
+      </div>
+      <div class="skill-card sk-rose reveal">
+        <div class="skill-icon si-rose">🖧</div>
+        <div class="skill-name">Réseaux & systèmes</div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>Cisco Packet Tracer</span><span>85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-rose" data-w="85"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>Linux / Bash</span><span>76%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-rose" data-w="76"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>OSPF / VLAN / DHCP</span><span>80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-rose" data-w="80"></div></div></div>
+        <div class="skill-bar-item"><div class="skill-bar-top"><span>Nmap / UFW</span><span>70%</span></div><div class="skill-bar-track"><div class="skill-bar-fill fill-rose" data-w="70"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PROJECTS ═══ -->
+<section id="projects" class="section section-alt">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <div class="section-eyebrow">Projets</div>
+        <h2 class="section-heading" style="margin-bottom:0">Ce que j'ai <em>construit</em></h2>
+      </div>
+      <div class="project-filters">
+        <button class="filter-btn active" onclick="filterProjects(this,'all')">Tous</button>
+        <button class="filter-btn" onclick="filterProjects(this,'cyber')">Cybersécurité</button>
+        <button class="filter-btn" onclick="filterProjects(this,'web')">Web</button>
+        <button class="filter-btn" onclick="filterProjects(this,'network')">Réseaux</button>
+      </div>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+
+      <div class="project-card reveal" data-cat="cyber" onclick="openModal('audit')">
+        <div class="project-thumb thumb-purple">🛡️<span class="thumb-label">Cybersécurité</span></div>
+        <div class="project-body">
+          <div class="project-cat cat-cyber">Cybersécurité · Audit</div>
+          <div class="project-name">Audit de Sécurité — Botium Toys</div>
+          <div class="project-desc">Audit interne complet avec analyse des risques, évaluation des contrôles et conformité réglementaire (RGPD, PCI DSS, SOC).</div>
+          <div class="project-footer">
+            <div class="project-tags-row"><span class="ptag">NIST</span><span class="ptag">RGPD</span><span class="ptag">PCI DSS</span></div>
+            <button class="project-btn">↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="network" onclick="openModal('cisco')">
+        <div class="project-thumb thumb-teal">🖧<span class="thumb-label">Réseaux</span></div>
+        <div class="project-body">
+          <div class="project-cat cat-network">Réseaux · Cisco</div>
+          <div class="project-name">Simulation Réseau — Attique Micro System</div>
+          <div class="project-desc">Infrastructure réseau 3 sites avec routage OSPF authentifié, 4 VLANs isolés, DHCP automatique et accès Internet simulé.</div>
+          <div class="project-footer">
+            <div class="project-tags-row"><span class="ptag">OSPF</span><span class="ptag">VLAN</span><span class="ptag">DHCP</span></div>
+            <button class="project-btn">↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="cyber" onclick="openModal('wireshark')">
+        <div class="project-thumb thumb-rose">🔍<span class="thumb-label">Cybersécurité</span></div>
+        <div class="project-body">
+          <div class="project-cat cat-cyber">Cybersécurité · Blue Team</div>
+          <div class="project-name">Détection d'intrusion — Wireshark</div>
+          <div class="project-desc">Simulation d'un scan Nmap, capture et analyse du trafic TCP SYN, identification des signatures d'attaque et remédiation par UFW.</div>
+          <div class="project-footer">
+            <div class="project-tags-row"><span class="ptag">Wireshark</span><span class="ptag">Nmap</span><span class="ptag">UFW</span></div>
+            <button class="project-btn">↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="web" onclick="openModal('krangba')">
+        <div class="project-thumb thumb-amber">📦<span class="thumb-label">Application Web</span></div>
+        <div class="project-body">
+          <div class="project-cat cat-web">Développement Web · Mobile-first</div>
+          <div class="project-name">Krangba — Gestion de stock mobile</div>
+          <div class="project-desc">App pour commerçants ivoiriens : stock, alertes rupture, commande vocale, SMS fournisseurs et paiements mobile (Wave, Orange Money).</div>
+          <div class="project-footer">
+            <div class="project-tags-row"><span class="ptag">HTML/CSS/JS</span><span class="ptag">Web Speech</span></div>
+            <button class="project-btn">↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="web" onclick="openModal('foodexpress')">
+        <div class="project-thumb thumb-dark">🍲<span class="thumb-label">Landing page</span></div>
+        <div class="project-body">
+          <div class="project-cat cat-web">Développement Web · UI/UX</div>
+          <div class="project-name">FoodExpress — Livraison de plats</div>
+          <div class="project-desc">Landing page pour service de livraison de plats africains à Abidjan. Menu filtrable, panier interactif et commande via WhatsApp.</div>
+          <div class="project-footer">
+            <div class="project-tags-row"><span class="ptag">HTML/CSS/JS</span><span class="ptag">Responsive</span></div>
+            <button class="project-btn">↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card reveal" data-cat="network" onclick="openModal('openvpn')">
+        <div class="project-thumb thumb-purple">🔐<span class="thumb-label">Réseau · Sécu</span></div>
+        <div class="project-body">
+          <div class="project-cat cat-network">Réseaux · Cryptographie</div>
+          <div class="project-name">Serveur OpenVPN Sécurisé</div>
+          <div class="project-desc">Déploiement d'un serveur VPN avec gestion complète des certificats PKI, sécurité cryptographique et administration des accès.</div>
+          <div class="project-footer">
+            <div class="project-tags-row"><span class="ptag">OpenVPN</span><span class="ptag">PKI</span><span class="ptag">Linux</span></div>
+            <button class="project-btn">↗</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ EXPERIENCE ═══ -->
+<section id="experience" class="section section-dark">
+  <div class="container">
+    <div class="section-eyebrow" style="color:var(--plum-mid)">Parcours</div>
+    <h2 class="section-heading light">Mon <em>chemin</em> jusqu'ici</h2>
+    <div class="exp-layout">
+      <div class="reveal">
+        <div class="exp-col-title light">Expériences & formation</div>
+        <div class="exp-item light">
+          <div class="exp-period light">Jan. 2026 → Juil. 2026 · En cours</div>
+          <div class="exp-role light">Formation Sécurité Numérique</div>
+          <div class="exp-org light">We.code · Abidjan</div>
+          <div class="exp-desc light">Audits SOC, réseaux Cisco, Linux, Wireshark, cryptographie et cybersécurité appliquée.</div>
+        </div>
+        <div class="exp-item light">
+          <div class="exp-period light">Oct. – Nov. 2025 · 1 mois</div>
+          <div class="exp-role light">Stagiaire Développeuse</div>
+          <div class="exp-org light">DRENA3 · Abidjan</div>
+          <div class="exp-desc light">Développement d'une application de courrier interne facilitant les échanges entre départements sans déplacement physique.</div>
+        </div>
+        <div class="exp-item light">
+          <div class="exp-period light">2024 – 2025</div>
+          <div class="exp-role light">BTS Informatique & Développement d'Applications</div>
+          <div class="exp-org light">Université Internationale Privée d'Abidjan</div>
+        </div>
+        <div class="exp-item light">
+          <div class="exp-period light">2022 – 2023</div>
+          <div class="exp-role light">Baccalauréat Série D</div>
+          <div class="exp-org light">Lycée Moderne Jeune Fille de Yopougon</div>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="exp-col-title light">Certifications</div>
+        <div class="cert-grid">
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-name">Foundations of Cybersecurity</div>
+            <div class="cert-card-org">Google / Coursera</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-name">Play It Safe: Manage Security Risks</div>
+            <div class="cert-card-org">Google / Coursera</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-name">Networks & Network Security</div>
+            <div class="cert-card-org">Google / Coursera</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-name">Tools of the Trade: Linux & SQL</div>
+            <div class="cert-card-org">Google / Coursera</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-name">Assets, Threats, and Vulnerabilities</div>
+            <div class="cert-card-org">Google / Coursera</div>
+          </div>
+          <div class="cert-card">
+            <div class="cert-card-icon">🏅</div>
+            <div class="cert-card-name">MVP : du concept à la landing page</div>
+            <div class="cert-card-org">Antigravity</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section id="contact" class="section">
+  <div class="container">
+    <div class="contact-layout">
+      <div class="reveal">
+        <div class="section-eyebrow">Contact</div>
+        <h2 class="contact-title">Travaillons<br><em>ensemble.</em></h2>
+        <p class="contact-text">Je suis ouverte aux opportunités de stage, aux projets en cybersécurité, audit ou développement web. N'hésitez pas à me contacter, je réponds rapidement.</p>
+        <div class="contact-links">
+          <a href="mailto:andresassemien79@gmail.com" class="contact-link">
+            <div class="cl-icon" style="background:var(--plum-soft)">✉️</div>
+            <div><div class="cl-label">Email</div><div class="cl-val">andresassemien79@gmail.com</div></div>
+          </a>
+          <a href="tel:+2250595929098" class="contact-link">
+            <div class="cl-icon" style="background:var(--teal-soft)">📞</div>
+            <div><div class="cl-label">Téléphone</div><div class="cl-val">+225 05 95 92 90 98</div></div>
+          </a>
+          <a href="https://www.linkedin.com/in/andrès-hope-assemien" target="_blank" class="contact-link">
+            <div class="cl-icon" style="background:var(--amber-soft)">🔗</div>
+            <div><div class="cl-label">LinkedIn</div><div class="cl-val">Voir mon profil → </div></div>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="contact-card">
+          <span class="contact-card-emoji">👩🏾‍💻</span>
+          <div class="contact-card-title">Disponible pour<br>un stage ou projet</div>
+          <p class="contact-card-text">Basée à Abidjan, je suis à la recherche d'opportunités pour mettre en pratique mes compétences en cybersécurité et développement web.</p>
+          <a href="mailto:andresassemien79@gmail.com" class="contact-card-btn">✉ M'écrire maintenant</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="nav-logo" style="color:rgba(255,255,255,0.3)">Hope.</div>
+  <div class="footer-copy">© 2025 Hope Assemien — Tous droits réservés</div>
+  <div class="footer-flag">Abidjan, Côte d'Ivoire 🇨🇮</div>
+</footer>
+
+<!-- ═══ MODAL ═══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-eyebrow" id="modalEyebrow"></div>
+        <div class="modal-title" id="modalTitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-tabs" id="modalTabs">
+      <button class="modal-tab active" onclick="switchTab(this,'info')">À propos du projet</button>
+      <button class="modal-tab" onclick="switchTab(this,'demo')" id="demoTab">Voir la démo</button>
+    </div>
+    <div class="modal-body">
+      <div class="tab-panel active" id="panelInfo">
+        <div class="modal-info" id="modalInfo"></div>
+      </div>
+      <div class="tab-panel" id="panelDemo">
+        <div id="demoContent"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── PROJECTS DATA ───
+const projects = {
+  audit: {
+    eyebrow: 'Cybersécurité · Audit · Fév. 2026',
+    title: 'Audit de Sécurité — Botium Toys',
+    hasDemo: false,
+    info: `
+      <div class="info-section">
+        <div class="info-label">Contexte</div>
+        <div class="info-text">Botium Toys est une entreprise fictive de vente de jouets dont la présence en ligne croissante a mis son service informatique sous pression. La responsable informatique a sollicité un audit interne complet pour évaluer la posture de sécurité de l'organisation.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Ce que j'ai fait</div>
+        <div class="info-text">J'ai mené un audit complet couvrant l'inventaire des actifs, l'évaluation des menaces, les contrôles administratifs, techniques et physiques, ainsi que la conformité réglementaire internationale.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-box"><div class="info-box-label">Score de risque</div><div class="info-box-val">8 / 10 — Critique</div></div>
+          <div class="info-box"><div class="info-box-label">Vulnérabilités</div><div class="info-box-val">9 identifiées, classées 1→4</div></div>
+          <div class="info-box"><div class="info-box-label">Conformité</div><div class="info-box-val">RGPD · PCI DSS · SOC 1&2</div></div>
+          <div class="info-box"><div class="info-box-label">Framework</div><div class="info-box-val">SN-Framework · We.code</div></div>
+        </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Livrables</div>
+        <div class="deliverable-list">
+          <div class="deliverable"><span class="del-icon">📋</span><div class="del-text">Inventaire complet des actifs de Botium Toys (équipements, réseaux, données, logiciels)</div></div>
+          <div class="deliverable"><span class="del-icon">⚠️</span><div class="del-text">Matrice des vulnérabilités avec score d'impact (1=mineur → 4=critique) pour 9 failles identifiées</div></div>
+          <div class="deliverable"><span class="del-icon">✅</span><div class="del-text">Évaluation des contrôles administratifs, techniques (IDS, chiffrement, firewall) et physiques</div></div>
+          <div class="deliverable"><span class="del-icon">⚖️</span><div class="del-text">Analyse de conformité RGPD (partielle), PCI DSS (non conforme) et SOC (non conforme)</div></div>
+          <div class="deliverable"><span class="del-icon">🎯</span><div class="del-text">Recommandations priorisées : chiffrement, IDS, moindre privilège, plan de reprise d'activité</div></div>
+        </div>
+      </div>`
+  },
+  cisco: {
+    eyebrow: 'Réseaux · Cisco Packet Tracer · 4 jours',
+    title: 'Simulation Réseau — Attique Micro System (AMS)',
+    hasDemo: false,
+    info: `
+      <div class="info-section">
+        <div class="info-label">Contexte</div>
+        <div class="info-text">Attique Micro System est un fabricant fictif de circuits intégrés PSOC réparti sur 3 sites en Côte d'Ivoire : un siège social (126 employés), une fonderie (2 352 techniciens/ingénieurs) et une agence commerciale (16 employés à Abomey-Calavi).</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Ce que j'ai fait</div>
+        <div class="info-text">J'ai conçu et déployé une infrastructure réseau complète sous Cisco Packet Tracer, couvrant le plan d'adressage VLSM, la configuration des routeurs et switchs, le routage dynamique OSPF, la sécurité multi-niveaux et l'ensemble des services réseau.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-box"><div class="info-box-label">Réseau de base</div><div class="info-box-val">148.12.0.0/16 · 8 sous-réseaux VLSM</div></div>
+          <div class="info-box"><div class="info-box-label">Protocoles</div><div class="info-box-val">OSPF · PPP/CHAP · VLAN · DHCP</div></div>
+          <div class="info-box"><div class="info-box-label">Sécurité</div><div class="info-box-val">MD5 · CHAP · Password encryption</div></div>
+          <div class="info-box"><div class="info-box-label">Durée</div><div class="info-box-val">4 jours · We.code</div></div>
+        </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Livrables</div>
+        <div class="deliverable-list">
+          <div class="deliverable"><span class="del-icon">🗺️</span><div class="del-text">Plan d'adressage VLSM optimisé : 8 sous-réseaux, zéro gaspillage d'adresses IP</div></div>
+          <div class="deliverable"><span class="del-icon">🔗</span><div class="del-text">Routage OSPF dynamique (Area 0) avec authentification MD5 entre tous les routeurs</div></div>
+          <div class="deliverable"><span class="del-icon">🔀</span><div class="del-text">4 VLANs isolés : Production (2100 hôtes), R&D, Siège Social, Agence commerciale</div></div>
+          <div class="deliverable"><span class="del-icon">⚡</span><div class="del-text">DHCP automatique sur 4 pools, NTP et TFTP (backup config) sur Server0</div></div>
+          <div class="deliverable"><span class="del-icon">🌍</span><div class="del-text">Accès Internet simulé via R-FAI avec route par défaut distribuée via OSPF</div></div>
+          <div class="deliverable"><span class="del-icon">✅</span><div class="del-text">Tests de connectivité validés : pings inter-VLAN, DHCP et accès Internet fonctionnels</div></div>
+        </div>
+      </div>`
+  },
+  wireshark: {
+    eyebrow: 'Cybersécurité · Blue Team · Kali Linux',
+    title: 'Détection d\'intrusion — Wireshark',
+    hasDemo: false,
+    info: `
+      <div class="info-section">
+        <div class="info-label">Contexte</div>
+        <div class="info-text">Dans le cadre de ma formation en sécurité numérique chez We.code, j'ai mené un projet pratique de détection d'intrusion en simulant une vraie attaque réseau et en l'analysant avec Wireshark depuis Kali Linux.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Ce que j'ai fait</div>
+        <div class="info-text">J'ai simulé une attaque par scan de ports via Nmap, capturé le trafic réseau en temps réel avec Wireshark, identifié les signatures d'attaque TCP SYN, puis appliqué une stratégie de défense active pour bloquer l'attaquant.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-box"><div class="info-box-label">Environnement</div><div class="info-box-val">Kali Linux 2024 · VMware Workstation</div></div>
+          <div class="info-box"><div class="info-box-label">Outils</div><div class="info-box-val">Wireshark · Nmap · UFW</div></div>
+          <div class="info-box"><div class="info-box-label">Attaque simulée</div><div class="info-box-val">TCP SYN Scan (Nmap -sS)</div></div>
+          <div class="info-box"><div class="info-box-label">Résultat</div><div class="info-box-val">IP attaquante bloquée via UFW</div></div>
+        </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Livrables</div>
+        <div class="deliverable-list">
+          <div class="deliverable"><span class="del-icon">🔍</span><div class="del-text">Capture complète du trafic malveillant sur interface Loopback (lo) avec Wireshark</div></div>
+          <div class="deliverable"><span class="del-icon">🚨</span><div class="del-text">Identification des flags TCP SYN : +10 ports scannés en moins de 0,004 seconde — impossible pour un humain</div></div>
+          <div class="deliverable"><span class="del-icon">📊</span><div class="del-text">Analyse via Flow Graph de Wireshark : visualisation complète de la structure de l'attaque</div></div>
+          <div class="deliverable"><span class="del-icon">🛡️</span><div class="del-text">Remédiation en 3 étapes : installation UFW → activation → blocage ciblé de l'IP attaquante</div></div>
+          <div class="deliverable"><span class="del-icon">📄</span><div class="del-text">Rapport détaillé avec captures d'écran et recommandations de maintenance et confidentialité</div></div>
+        </div>
+      </div>`
+  },
+  krangba: {
+    eyebrow: 'Développement Web · Mobile-first · JavaScript',
+    title: 'Krangba — Application de gestion de stock',
+   
+    info: `
+    
+      <div class="info-section">
+        <div class="info-label">Contexte</div>
+        <div class="info-text">Krangba est une application mobile-first conçue pour les petits commerçants ivoiriens qui ont besoin de gérer leur stock efficacement, même sans connexion internet constante. By Sentinelle.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Ce que j'ai construit</div>
+        <div class="info-text">Une application web complète avec onboarding, authentification, gestion de stock en temps réel, commande vocale, alertes automatiques et intégration de paiements mobiles africains.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-box"><div class="info-box-label">Technologies</div><div class="info-box-val">HTML5 · CSS3 · JavaScript · Web Speech API</div></div>
+          <div class="info-box"><div class="info-box-label">Stockage</div><div class="info-box-val">100% local · LocalStorage · Sans serveur</div></div>
+          <div class="info-box"><div class="info-box-label">Paiements</div><div class="info-box-val">Wave · Orange Money · MTN Money</div></div>
+          <div class="info-box"><div class="info-box-label">Particularité</div><div class="info-box-val">Fonctionne offline · Commande vocale</div></div>
+          <div><a href="krangba.html" target="_blank"> <center> <button class="btn btn-primary"> Voir la démo</button> </center></a></div>
+          </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Fonctionnalités clés</div>
+        <div class="deliverable-list">
+          <div class="deliverable"><span class="del-icon">📦</span><div class="del-text">Gestion complète du stock avec alertes de rupture visuelles et animées</div></div>
+          <div class="deliverable"><span class="del-icon">🎙️</span><div class="del-text">Assistant vocal multilingue (Français, Dioula, Baoulé) pour enregistrer ventes et ajouts</div></div>
+          <div class="deliverable"><span class="del-icon">📱</span><div class="del-text">Envoi d'alertes SMS aux fournisseurs directement depuis l'application</div></div>
+          <div class="deliverable"><span class="del-icon">💳</span><div class="del-text">Intégration paiements mobiles africains : Wave, Orange Money, MTN Money</div></div>
+          <div class="deliverable"><span class="del-icon">🔐</span><div class="del-text">Authentification sécurisée, gestion de profil et récupération de mot de passe</div></div>
+        </div>
+        
+      </div>`
+  },
+  foodexpress: {
+    eyebrow: 'Développement Web · Landing Page · UI/UX',
+    title: 'FoodExpress — Site de livraison de plats',
+    info: `
+      <div class="info-section">
+        <div class="info-label">Contexte</div>
+        <div class="info-text">FoodExpress est un site vitrine pour un service de livraison de plats africains faits maison à Abidjan. L'objectif était de créer une expérience utilisateur moderne et appétissante, optimisée pour la conversion.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Ce que j'ai construit</div>
+        <div class="info-text">Une landing page complète et responsive avec navigation fixe, hero animé, section menu filtrable, processus de commande en 4 étapes et formulaire de commande WhatsApp.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-box"><div class="info-box-label">Technologies</div><div class="info-box-val">HTML5 · CSS3 · JavaScript vanilla</div></div>
+          <div class="info-box"><div class="info-box-label">Design</div><div class="info-box-val">Responsive · Animations CSS · Panier dynamique</div></div>
+          <div class="info-box"><div class="info-box-label">Polices</div><div class="info-box-val">Playfair Display · DM Sans</div></div>
+          <div class="info-box"><div class="info-box-label">Commande</div><div class="info-box-val">Intégration WhatsApp</div></div>
+         <div><a href="foodexpress.html" target="_blank"> <center> <button class="btn btn-primary"> Voir la démo</button> </center></a></div>
+          </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Fonctionnalités clés</div>
+        <div class="deliverable-list">
+          <div class="deliverable"><span class="del-icon">🏠</span><div class="del-text">Hero animé avec statistiques (500+ clients, 15 plats, 30min livraison) et effets au scroll</div></div>
+          <div class="deliverable"><span class="del-icon">🍲</span><div class="del-text">Menu filtrable par catégorie (Plats, Soupes, Boissons) avec 6 spécialités ivoiriennes</div></div>
+          <div class="deliverable"><span class="del-icon">🛒</span><div class="del-text">Panier interactif avec compteur, total en temps réel et notifications toast</div></div>
+          <div class="deliverable"><span class="del-icon">📱</span><div class="del-text">Formulaire de commande WhatsApp avec validation côté client</div></div>
+        </div>
+      </div>`
+  },
+  openvpn: {
+    eyebrow: 'Réseaux · Cryptographie · Linux',
+    title: 'Déploiement d\'un serveur OpenVPN sécurisé',
+    hasDemo: false,
+    info: `
+      <div class="info-section">
+        <div class="info-label">Contexte</div>
+        <div class="info-text">Dans le cadre de ma formation, j'ai configuré un serveur VPN complet pour comprendre en profondeur les mécanismes de cryptographie, de gestion des certificats et de sécurisation des accès réseau distants.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Ce que j'ai fait</div>
+        <div class="info-text">Installation et configuration complète d'un serveur OpenVPN avec infrastructure à clé publique (PKI), gestion des certificats d'autorité (CA), et administration des accès utilisateurs.</div>
+      </div>
+      <div class="info-section">
+        <div class="info-grid">
+          <div class="info-box"><div class="info-box-label">Technologie</div><div class="info-box-val">OpenVPN · Linux</div></div>
+          <div class="info-box"><div class="info-box-label">Sécurité</div><div class="info-box-val">PKI · Certificats CA · Chiffrement</div></div>
+          <div class="info-box"><div class="info-box-label">Accès</div><div class="info-box-val">Gestion multi-utilisateurs</div></div>
+          <div class="info-box"><div class="info-box-label">Contexte</div><div class="info-box-val">Formation We.code · 2026</div></div>
+        </div>
+      </div>
+      <div class="info-section">
+        <div class="info-label">Compétences démontrées</div>
+        <div class="deliverable-list">
+          <div class="deliverable"><span class="del-icon">🔑</span><div class="del-text">Création et gestion d'une autorité de certification (CA) et des certificats serveur/client PKI</div></div>
+          <div class="deliverable"><span class="del-icon">🔒</span><div class="del-text">Configuration du chiffrement cryptographique pour sécuriser les tunnels VPN</div></div>
+          <div class="deliverable"><span class="del-icon">👥</span><div class="del-text">Administration des accès : création, révocation et gestion des certificats utilisateurs</div></div>
+          <div class="deliverable"><span class="del-icon">🧪</span><div class="del-text">Tests de connectivité et vérification de l'intégrité du tunnel VPN</div></div>
+        </div>
+      </div>`
+  }
+};
+
+// Embed HTML strings for demos
+const demoHTML = {
+  krangba: `KRANGBA_PLACEHOLDER`,
+  foodexpress: `FOODEXPRESS_PLACEHOLDER`
+};
+
+// ─── MODAL ───
+let currentDemo = null;
+
+function openModal(id) {
+  const p = projects[id];
+  if (!p) return;
+  currentDemo = id;
+
+  document.getElementById('modalEyebrow').textContent = p.eyebrow;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalInfo').innerHTML = p.info;
+  document.getElementById('panelInfo').classList.add('active');
+  document.getElementById('panelDemo').classList.remove('active');
+
+  const demoTab = document.getElementById('demoTab');
+  if (p.hasDemo) {
+    demoTab.style.display = 'block';
+    document.getElementById('demoContent').innerHTML = '';
+  } else {
+    demoTab.style.display = 'none';
+  }
+
+  // reset tabs
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.modal-tab').classList.add('active');
+
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  requestAnimationFrame(() => overlay.classList.add('visible'));
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modalOverlay');
+  overlay.classList.remove('visible');
+  setTimeout(() => {
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+    document.getElementById('demoContent').innerHTML = '';
+    currentDemo = null;
+  }, 300);
+}
+
+function handleOverlayClick(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+
+function switchTab(btn, tab) {
+  document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel' + tab.charAt(0).toUpperCase() + tab.slice(1)).classList.add('active');
+
+  if (tab === 'demo' && currentDemo) {
+    loadDemo(currentDemo);
+  }
+}
+
+function loadDemo(id) {
+  const p = projects[id];
+  const demoContent = document.getElementById('demoContent');
+
+  let demoUrl = '';
+  if (id === 'krangba') demoUrl = 'krangba-demo.html';
+  if (id === 'foodexpress') demoUrl = 'foodexpress-demo.html';
+
+  demoContent.innerHTML = `
+    <div class="demo-wrap">
+      <div class="demo-bar">
+        <div class="demo-dot dd-r"></div>
+        <div class="demo-dot dd-y"></div>
+        <div class="demo-dot dd-g"></div>
+        <div class="demo-url">🔒 ${p.title} · Démo interactive</div>
+      </div>
+      <iframe class="demo-frame" id="demoFrame" src="${demoUrl}" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+    </div>`;
+}
+
+// ─── FILTER PROJECTS ───
+function filterProjects(btn, cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card => {
+    if (cat === 'all' || card.dataset.cat === cat) {
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+}
+
+// ─── SCROLL EFFECTS ───
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Reveal on scroll
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('in'), i * 100);
+      revealObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+// Skill bars
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+        setTimeout(() => { bar.style.width = bar.dataset.w + '%'; }, 300);
+      });
+      barObs.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skill-card').forEach(el => barObs.observe(el));
+
+// Keyboard close
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+</script>
+</body>
+</html>
